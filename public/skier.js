@@ -1,8 +1,8 @@
 /* Going Downhill: the people on skis */
 const CHARS=[
  {k:'robin',n:'Robin',c:0,real:1,skin:'#e9b48c',hat:'helmet',pants:'#17284f'},
- {k:'bea',n:'Bobble Bea',c:300,skin:'#8d5a3b',hat:'bobble',pants:'#f1f3f8',hair:'#20140f'},
- {k:'rita',n:'Retro Rita',c:900,skin:'#f0c4a0',hat:'band',pants:0,hair:'#e6a93c',retro:1},
+ {k:'bea',n:'Bobble Bea',c:300,real:1,big:.94,skin:'#8d5a3b',hat:'bobble',pants:'#f1f3f8',hair:'#20140f'},
+ {k:'rita',n:'Retro Rita',c:900,real:1,big:.965,skin:'#f0c4a0',hat:'band',pants:0,hair:'#e6a93c',retro:1},
  {k:'pen',n:'Pengwing',c:1800,skin:'#f6f7fb',hat:'penguin',suit:'#1a2030',pants:'#1a2030'},
  {k:'knight',n:'Sir Slalom',c:3000,skin:'#a9b4c6',hat:'knight',suit:'#a9b4c6',pants:'#7f8aa0'},
  {k:'moon',n:'Moon Unit',c:5000,skin:'#e6ebf5',hat:'astro',suit:'#eef2fa',pants:'#eef2fa'},
@@ -65,8 +65,8 @@ class Skier{
     if(this.scarf){this.scarf.parent&&this.scarf.parent.remove(this.scarf);this.scarf=null;}if(o.scarf){const n=9,sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(new Float32Array(n*2*3),3));const c=[];for(let i=0;i<n;i++)for(let k=0;k<2;k++){_c.set(i%3===2?'#ffffff':o.scarf);c.push(_c.r,_c.g,_c.b);}sg.setAttribute('color',new T.Float32BufferAttribute(c,3));const ix=[];for(let i=0;i<n-1;i++)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2);sg.setIndex(ix);this.scarf=new T.Mesh(sg,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));this.scarf.castShadow=true;this.scarf.frustumCulled=false;scene.add(this.scarf);this.sp=null;g=new Geo();g.add(BASE.tor,0,.525,0,.108,.115,.5,o.scarf,Math.PI/2);add(this.tor,g);}
     this.fit(ch);}
   fit(ch){this.size=.985*(ch.big||1);this.root.scale.setScalar(this.size);}
-  buildReal(grp,add){const o=this.o;this.pel=grp(this.body,0,.88,0);this.tor=grp(this.pel,0,.07,0);this.head=grp(this.tor,0,HB-1.135,0);this.arm=[];this.leg=[];
-    for(const e of[-1,1]){const a=grp(this.tor,e*SH[0],SH[1]-1.135,0),f=grp(a,0,-UA,0),w=grp(f,0,-FA,0),h=grp(f,0,-FA-.034,-.002),g=new Geo();g.cyl(0,.03,0,.0155,.15,'#1c1f26',1.08).cyl(0,.108,0,.02,.016,'#1c1f26').cyl(0,-.5,0,.0088,.95,o.pole||'#cfd6e0',.8,0,0,10).cyl(0,-.16,0,.0095,.17,o.ski[0],1,0,0,10).cyl(0,-.93,0,.045,.008,'#15181f',.8,0,0,14).add(BASE.cone,0,-.985,0,.006,.05,.006,'#9aa3b0',Math.PI);g.add(BASE.tor,0,.07,.028,.03,.045,.05,'#23272f',0,1.57);add(h,g);h.rotation.x=-.9;this.arm.push({a,f,w,h,e});}
+  buildReal(grp,add){const o=this.o;this.kind=KIND[CHARS[o.ch].k];this.pel=grp(this.body,0,.88,0);this.tor=grp(this.pel,0,.07,0);this.head=grp(this.tor,0,HB-1.135,0);this.arm=[];this.leg=[];
+    for(const e of[-1,1]){const a=grp(this.tor,e*(SH[0]-NARROW[this.kind]),SH[1]-1.135,0),f=grp(a,0,-UA,0),w=grp(f,0,-FA,0),h=grp(f,0,-FA-.034,-.002),g=new Geo();g.cyl(0,.03,0,.0155,.15,'#1c1f26',1.08).cyl(0,.108,0,.02,.016,'#1c1f26').cyl(0,-.5,0,.0088,.95,o.pole||'#cfd6e0',.8,0,0,10).cyl(0,-.16,0,.0095,.17,o.ski[0],1,0,0,10).cyl(0,-.93,0,.045,.008,'#15181f',.8,0,0,14).add(BASE.cone,0,-.985,0,.006,.05,.006,'#9aa3b0',Math.PI);g.add(BASE.tor,0,.07,.028,.03,.045,.05,'#23272f',0,1.57);add(h,g);h.rotation.x=-.9;this.arm.push({a,f,w,h,e});}
     for(const e of[-1,1]){const a=grp(this.pel,e*HIP[0],-.04,0),s=grp(a,0,-LEG,0),f=grp(s,0,-LEG,0),k=grp(f,0,-.095,-.03);add(k,skiGeo(o.ski[0],o.ski[1]),matShine);this.leg.push({a,s,f,k,e});}
     wearBody(this);if(this.scarf){this.scarf.parent&&this.scarf.parent.remove(this.scarf);this.scarf=null;}this.fit(CHARS[o.ch]);}
   /* skating: each ski lands under the hips, carves outwards, then lifts and swings back in. c is that leg's place in the cycle */
