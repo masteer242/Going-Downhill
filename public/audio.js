@@ -87,7 +87,7 @@ const loopsOff=()=>{for(const k in loops)loop(k,0);};
 /* ---------- Adaptive soundtrack: layers join as speed, combos and danger build ---------- */
 let mN=0,mS=0,mI=0,mT=0;
 const SCL=[[0,4,7,11,14],[0,3,7,10,14],[0,4,7,9,14],[0,3,7,8,14],[0,4,7,11,16],[0,3,7,10,13]],PRG=[[0,-3,5,-5],[0,-4,3,-2],[0,5,-3,-5],[0,-4,-2,-5],[0,4,-3,5],[0,1,-4,-2]],ROOT=[0,-3,2,-5,3,-7],BPM=[118,112,108,122,120,132];
-const musicState=(i,t)=>{mI+=(clamp(i,0,1)-mI)*.02;mT=t;if(AC){if(!(window.speechSynthesis&&speechSynthesis.speaking))musBus.gain.setTargetAtTime(mode==='run'?.5+mI*.75:.6,AC.currentTime,.3);const c=mode==='pause'?420:mode==='run'?(t===2?700:2600+mI*mI*14000):1500;musLP.frequency.setTargetAtTime(c,AC.currentTime,t===1?.18:.35);musLP.Q.setTargetAtTime(.5,AC.currentTime,.2);}};
+const musicState=(i,t)=>{mI+=(clamp(i,0,1)-mI)*.02;mT=t;if(AC){musBus.gain.setTargetAtTime(mode==='run'?.5+mI*.75:.6,AC.currentTime,.3);const c=mode==='pause'?420:mode==='run'?(t===2?700:2600+mI*mI*14000):1500;musLP.frequency.setTargetAtTime(c,AC.currentTime,t===1?.18:.35);musLP.Q.setTargetAtTime(.5,AC.currentTime,.2);}};
 function chordPad(fs,len,v,at){for(const f of fs)for(const e of[-5,6]){const o=AC.createOscillator(),g=AC.createGain(),l=AC.createBiquadFilter(),n=AC.currentTime+at;o.type='sawtooth';o.frequency.value=f;o.detune.value=e;l.type='lowpass';l.frequency.setValueAtTime(380,n);l.frequency.linearRampToValueAtTime(700+mI*1500,n+len*.5);l.frequency.linearRampToValueAtTime(380,n+len);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+len*.25);g.gain.linearRampToValueAtTime(.0001,n+len*1.1);o.connect(l).connect(g).connect(musBus);o.start(n);o.stop(n+len*1.12);}}
 function music(){if(!AC||!S.set.mus||!C)return;if(mN<AC.currentTime)mN=AC.currentTime+.05;const m=C.mi,run=mode==='run',av=run&&C.mode==='av',bpm=run?BPM[m]+(av?8:0):78,sx=60/bpm/4,sc=av?SCL[3]:SCL[m],pr_=av?PRG[3]:PRG[m],M=(o)=>({bus:musBus,wet:0,...o});
   while(mN<AC.currentTime+.28){const at=mN-AC.currentTime,b=mS%16,bar=mS/16|0,ch=pr_[bar%4],hz=n=>220*Math.pow(2,(n+ROOT[m])/12),I=run?mI:.12,T_=(f,t,ty,v,to,a=0)=>tone(f,t,ty,v,to||f,at+a,0,musBus,.004),fill=bar%4===3&&b>11;
@@ -101,7 +101,3 @@ function music(){if(!AC||!S.set.mus||!C)return;if(mN<AC.currentTime)mN=AC.curren
       if(av&&b%8<2)T_(52,.16,'sine',.35*I+.1,36);}
     else if([0,3,6,10,13].includes(b)&&(mS*7%5)>1)T_(hz(ch+sc[(mS*3)%5]+12),.9,'sine',.05);
     mS++;mN+=sx;}}
-
-/* ---------- Announcer: the browser's own speech synthesis ---------- */
-let vox=null,sayT=0;function pickVoice(){const v=speechSynthesis.getVoices();vox=v.find(q=>/en-GB/i.test(q.lang)&&/natural|google|online|daniel|sonia|ryan/i.test(q.name))||v.find(q=>/en-GB/i.test(q.lang))||v.find(q=>/^en/i.test(q.lang))||null;}
-function say(t,now=0){if(!S.set.say||!window.speechSynthesis)return;const n=performance.now();if(!now&&(n<sayT||speechSynthesis.speaking))return;try{if(now)speechSynthesis.cancel();vox||pickVoice();const u=new SpeechSynthesisUtterance(t);if(vox)u.voice=vox;u.lang='en-GB';u.rate=1.13;u.pitch=1.02;u.volume=Math.min(1,S.set.vol*1.25);u.onstart=()=>musBus&&musBus.gain.setTargetAtTime(.45,AC.currentTime,.08);u.onend=u.onerror=()=>musBus&&musBus.gain.setTargetAtTime(.9,AC.currentTime,.4);speechSynthesis.speak(u);sayT=n+3800;}catch(e){}}

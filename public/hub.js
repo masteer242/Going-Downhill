@@ -112,7 +112,7 @@ function cableY(d){const k=clamp(Math.floor((d-30)/CH),1,10),a=k*CH+30,t=clamp((
 function hubChairs(t){let n=0,m=0;const at=(mesh,i,x,y,z,ry,s=1)=>{_m.compose(_p.set(x,y,z),_q.setFromEuler(_e.set(Math.sin(t*1.1+i)*.03,ry,Math.sin(t*1.3+i*2)*.04)),_s.setScalar(s));mesh.setMatrixAt(mesh===chairMesh?n++:m++,_m);};const taken=[];if(P.ride){taken.push(P.d);at(emptyChair,0,-46.4,P.y+3.2,-P.d-.02,Math.PI);}for(const q of net.peers.values())if(q.ps==='sit'&&q.loc==='hub'&&q.b){const d=q.d||q.b[2];taken.push(d);at(emptyChair,1,-46.4,(q.y||q.b[1])+3.2,-d,Math.PI);}
   for(let k=0;k<SLOTS;k++){const u=((liftS+k*GAP)%(LD0-LD1)+LD0-LD1)%(LD0-LD1),up=LD0-u,dn=LD1+u;if(!taken.some(d=>Math.abs(d-up)<GAP*.6))at(k%3?emptyChair:chairMesh,k,-46.4,cableY(up),-up,Math.PI);at(k%4?emptyChair:chairMesh,k+5,-49.6,cableY(dn),-dn,0);}
   chairMesh.count=n;emptyChair.count=m;chairMesh.instanceMatrix.needsUpdate=emptyChair.instanceMatrix.needsUpdate=true;}
-function rideLift(){liftS=Math.ceil(liftS/GAP)*GAP;P.ride={t:0,up:1};mode='run';closeModal();P.crash=0;P.vx=P.vd=0;say('Enjoy the ride',1);sfx.gate();liftHint=6;}
+function rideLift(){liftS=Math.ceil(liftS/GAP)*GAP;P.ride={t:0,up:1};mode='run';closeModal();P.crash=0;P.vx=P.vd=0;sfx.gate();liftHint=6;}
 function stepRide(dt){const p=P,q=p.ride;q.v=Math.min(24,(q.v||0)+14*dt);q.t+=dt*q.v/(LD0-LD1);liftS+=dt*q.v;const d=lerp(LD0,LD1,Math.min(1,q.t)),y=cableY(d);p.d=d;p.x=-46.4;p.y=y-3.2;p.h=Math.PI;p.vx=0;p.vd=-6;p.vy=0;
   if(q.t>=1||(IN.jump&&q.t>.03)){p.ride=null;p.load=0;p.vd=q.t>=1?-3:2;p.vx=3;launch(.5);p.y+=.2;if(q.t>=1){p.x=-40;p.d=88;p.y=G(p.x,p.d)+.4;p.h=1.1;big('Summit','#fff');}}}
 /* free skiing: any direction, skate on the flat, gravity does the rest */
