@@ -3,10 +3,10 @@ const CHARS=[
  {k:'robin',n:'Robin',c:0,real:1,skin:'#e9b48c',hat:'helmet',pants:'#17284f'},
  {k:'bea',n:'Bobble Bea',c:300,real:1,big:.94,skin:'#8d5a3b',hat:'bobble',pants:'#f1f3f8',hair:'#20140f'},
  {k:'rita',n:'Retro Rita',c:900,real:1,big:.965,skin:'#f0c4a0',hat:'band',pants:0,hair:'#e6a93c',retro:1},
- {k:'pen',n:'Pengwing',c:1800,skin:'#f6f7fb',hat:'penguin',suit:'#1a2030',pants:'#1a2030'},
- {k:'knight',n:'Sir Slalom',c:3000,skin:'#a9b4c6',hat:'knight',suit:'#a9b4c6',pants:'#7f8aa0'},
- {k:'moon',n:'Moon Unit',c:5000,skin:'#e6ebf5',hat:'astro',suit:'#eef2fa',pants:'#eef2fa'},
- {k:'yeti',n:'The Yeti',c:8000,skin:'#9fc4e8',hat:'yeti',suit:'#f4f8ff',pants:'#f4f8ff',big:1.16}];
+ {k:'pen',n:'Pengwing',c:1800,skin:'#f6f7fb',hat:'penguin',suit:'#171b24',real:1,big:.95},
+ {k:'knight',n:'Sir Slalom',c:3000,skin:'#a9b4c6',hat:'knight',suit:'#a9b4c6',real:1,big:1.02},
+ {k:'moon',n:'Moon Unit',c:5000,skin:'#e6ebf5',hat:'astro',suit:'#e2e5e9',real:1,big:1.03},
+ {k:'yeti',n:'The Yeti',c:8000,skin:'#9fc4e8',hat:'yeti',suit:'#e6ecf3',real:1,big:1.1}];
 const JACKETS=[['Navy','#1b3f9c',0],['Black','#1b1e27',100],['White','#eef2f8',100],['Green','#25a35a',100],['Signal red','#e5344c',200],['Sunshine','#ffc21f',200],['Orange','#ff7a2c',300],['Lilac','#a77bf0',300],['Teal','#12a6ae',300],['Hot pink','#ff4f9a',400]];
 const SKIS=[['Rental blues','#2a62df','#ffffff',0],['Green machine','#2fc46c','#0b1f4d',200],['Lava','#ff5326','#ffd24a',500],['Midnight','#14172a','#8b6cff',700],['Candy cane','#ffffff','#ef3a55',900],['Solid gold','#ffc93c','#fff3c4',2500]];
 const TRAILS=[['Plain powder',null,0],['Gold dust',['#ffd24a','#fff1b8','#ffb21f'],600],['Blossom',['#ff9fc0','#ffd1e0','#ff78a8'],600],['Ice',['#5fe0ff','#c8f6ff','#2f9bff'],800],['Fire',['#ff5a1c','#ffb03c','#ffe07a'],1500],['Rainbow',['#ff4d6a','#ffb03c','#ffe94a','#5fdc86','#3f8cff','#a86cff'],3000]];
